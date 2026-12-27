@@ -1,0 +1,14 @@
+/*
+Theme Name: LimeLight
+Theme URI: https://github.com/mileyAM/limelight
+Author: mileyAM
+Author URI: https://github.com/mileyAM
+Description: A bold, multi-page WordPress theme for music creators and performers. Green-dominant design with lime accents, oversized typography, edge-to-edge sections, full responsiveness, release and event post types, a booking form, and a WooCommerce-ready store for digital downloads.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: limelight
+Tags: music, band, artist, performer, store, woocommerce, one-column, custom-logo, custom-menu, featured-images, theme-options
+*/
+
+/* All theme styles live in assets/css/main.css and are enqueued in functions.php. */
