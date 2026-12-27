@@ -26,6 +26,7 @@ get_header();
 			the_content();
 
 			if ('release' === get_post_type()) {
+				limelight_audio_player();
 				$link_url = get_post_meta(get_the_ID(), '_limelight_link_url', true);
 				if ($link_url) {
 					?>

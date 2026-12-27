@@ -49,6 +49,24 @@ function limelight_event_date($post_id) {
 }
 
 /**
+ * Render the audio player for the current release, if an audio URL is set.
+ */
+function limelight_audio_player() {
+	$audio_url = get_post_meta(get_the_ID(), '_limelight_audio_url', true);
+	if (!$audio_url) {
+		return;
+	}
+	?>
+	<div class="ll-audio-player">
+		<p class="ll-audio-label"><?php esc_html_e('Now Playing', 'limelight'); ?></p>
+		<audio controls preload="none" src="<?php echo esc_url($audio_url); ?>">
+			<?php esc_html_e('Your browser does not support the audio element.', 'limelight'); ?>
+		</audio>
+	</div>
+	<?php
+}
+
+/**
  * Render a release card (cover art, title, listen button).
  */
 function limelight_release_card() {

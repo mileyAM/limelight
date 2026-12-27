@@ -81,7 +81,7 @@ function limelight_post_types() {
 				'edit_item'     => __('Edit Release', 'limelight'),
 			),
 			'public'       => true,
-			'has_archive'  => true,
+			'has_archive'  => false,
 			'rewrite'      => array('slug' => 'music'),
 			'supports'     => array('title', 'editor', 'excerpt', 'thumbnail'),
 			'menu_icon'    => 'dashicons-format-audio',
@@ -99,7 +99,7 @@ function limelight_post_types() {
 				'edit_item'     => __('Edit Event', 'limelight'),
 			),
 			'public'       => true,
-			'has_archive'  => true,
+			'has_archive'  => false,
 			'rewrite'      => array('slug' => 'events'),
 			'supports'     => array('title', 'editor', 'thumbnail'),
 			'menu_icon'    => 'dashicons-calendar-alt',
@@ -125,12 +125,17 @@ add_action('add_meta_boxes', 'limelight_meta_boxes');
  */
 function limelight_release_link_box($post) {
 	wp_nonce_field('limelight_meta_save', 'limelight_meta_nonce');
-	$url = get_post_meta($post->ID, '_limelight_link_url', true);
+	$url   = get_post_meta($post->ID, '_limelight_link_url', true);
+	$audio = get_post_meta($post->ID, '_limelight_audio_url', true);
 	?>
 	<p>
 		<label for="limelight_link_url"><?php esc_html_e('Stream or buy link (Spotify, YouTube, Apple Music, Bandcamp…)', 'limelight'); ?></label>
 	</p>
 	<input type="url" id="limelight_link_url" name="limelight_link_url" value="<?php echo esc_attr($url); ?>" class="widefat" placeholder="https://open.spotify.com/…">
+	<p>
+		<label for="limelight_audio_url"><?php esc_html_e('Audio file URL (MP3) — displays a music player on the release page', 'limelight'); ?></label>
+	</p>
+	<input type="url" id="limelight_audio_url" name="limelight_audio_url" value="<?php echo esc_attr($audio); ?>" class="widefat" placeholder="https://…/track.mp3">
 	<?php
 }
 
@@ -177,12 +182,13 @@ function limelight_save_meta($post_id) {
 	}
 
 	$fields = array(
-		'limelight_link_url'     => '_limelight_link_url',
-		'limelight_event_date'   => '_limelight_event_date',
-		'limelight_event_venue'  => '_limelight_event_venue',
+		'limelight_link_url'      => '_limelight_link_url',
+		'limelight_audio_url'     => '_limelight_audio_url',
+		'limelight_event_date'    => '_limelight_event_date',
+		'limelight_event_venue'   => '_limelight_event_venue',
 		'limelight_event_tickets' => '_limelight_event_tickets',
 	);
-	$url_fields = array('limelight_link_url', 'limelight_event_tickets');
+	$url_fields = array('limelight_link_url', 'limelight_audio_url', 'limelight_event_tickets');
 
 	foreach ($fields as $key => $meta_key) {
 		if (!isset($_POST[$key])) {

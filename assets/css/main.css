@@ -393,6 +393,31 @@ p {
 }
 
 /* --------------------------------------------------------------------------
+   Audio player.
+   -------------------------------------------------------------------------- */
+
+.ll-audio-player {
+	background: var(--ll-surface-alt);
+	border: 1px solid var(--ll-border);
+	border-left: 4px solid var(--ll-green);
+	padding: 1.25rem 1.5rem;
+	margin: 0 0 1.5rem;
+}
+
+.ll-audio-player audio {
+	width: 100%;
+	accent-color: var(--ll-green);
+}
+
+.ll-audio-label {
+	font-family: var(--ll-font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--ll-lime);
+	margin: 0 0 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
    Events.
    -------------------------------------------------------------------------- */
 
