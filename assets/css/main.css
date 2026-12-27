@@ -1,0 +1,762 @@
+/* ==========================================================================
+   LimeLight — design system
+   Green-dominant, bold display type, edge-to-edge sections, responsive.
+   ========================================================================== */
+
+:root {
+	--ll-bg: #060a07;
+	--ll-surface: #0c130e;
+	--ll-surface-alt: #101a12;
+	--ll-green: #00e676;
+	--ll-lime: #c6ff4a;
+	--ll-text: #f2f7f2;
+	--ll-muted: #9db3a4;
+	--ll-border: rgba(0, 230, 118, 0.22);
+	--ll-font-display: 'Anton', 'Arial Narrow', sans-serif;
+	--ll-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+	--ll-container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--ll-bg);
+	color: var(--ll-text);
+	font-family: var(--ll-font-body);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+	-webkit-font-smoothing: antialiased;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+a {
+	color: var(--ll-green);
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--ll-lime);
+}
+
+h1, h2, h3, h4 {
+	line-height: 1.05;
+	margin: 0 0 1rem;
+}
+
+p {
+	margin: 0 0 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Layout primitives — sections are full-bleed (edge to edge).
+   -------------------------------------------------------------------------- */
+
+.ll-container {
+	width: min(var(--ll-container), calc(100% - 3rem));
+	margin-inline: auto;
+}
+
+.ll-narrow {
+	max-width: 800px;
+}
+
+.ll-section {
+	padding: clamp(4rem, 9vw, 7.5rem) 0;
+	background: var(--ll-bg);
+}
+
+.ll-section-alt {
+	background: var(--ll-surface);
+}
+
+.ll-section-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 2.5rem;
+	border-bottom: 2px solid var(--ll-border);
+	padding-bottom: 1.25rem;
+}
+
+.ll-section-lead {
+	font-size: clamp(1.1rem, 2vw, 1.35rem);
+	color: var(--ll-muted);
+	max-width: 42rem;
+}
+
+.ll-muted {
+	color: var(--ll-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Display typography — oversized, bold, uppercase.
+   -------------------------------------------------------------------------- */
+
+.ll-display,
+.ll-hero-title {
+	font-family: var(--ll-font-display);
+	font-weight: 400;
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	font-size: clamp(2.75rem, 7vw, 5.5rem);
+	color: var(--ll-text);
+}
+
+.ll-display-small {
+	font-size: clamp(1.75rem, 4vw, 2.75rem);
+	margin-top: 3rem;
+}
+
+.ll-hero-title {
+	font-size: clamp(3.5rem, 11vw, 9rem);
+	margin: 0 0 1.5rem;
+	text-shadow: 0 0 60px rgba(0, 230, 118, 0.25);
+}
+
+.ll-hero-kicker {
+	font-size: clamp(1rem, 2vw, 1.4rem);
+	font-weight: 700;
+	letter-spacing: 0.35em;
+	text-transform: uppercase;
+	color: var(--ll-lime);
+	margin-bottom: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons & links.
+   -------------------------------------------------------------------------- */
+
+.ll-btn {
+	display: inline-block;
+	font-family: var(--ll-font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 1.1rem;
+	padding: 0.9rem 2.2rem;
+	background: var(--ll-green);
+	color: #04130a;
+	border: 2px solid var(--ll-green);
+	border-radius: 0;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ll-btn:hover {
+	background: var(--ll-lime);
+	border-color: var(--ll-lime);
+	color: #04130a;
+	transform: translateY(-2px);
+}
+
+.ll-btn-ghost {
+	background: transparent;
+	color: var(--ll-green);
+}
+
+.ll-btn-ghost:hover {
+	background: var(--ll-green);
+	color: #04130a;
+}
+
+.ll-btn-small {
+	font-size: 0.95rem;
+	padding: 0.5rem 1.2rem;
+}
+
+.ll-link-arrow {
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 0.95rem;
+	white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Header / navigation.
+   -------------------------------------------------------------------------- */
+
+.ll-site-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: rgba(6, 10, 7, 0.92);
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid var(--ll-border);
+}
+
+.ll-header-inner {
+	width: min(var(--ll-container), calc(100% - 3rem));
+	margin-inline: auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: 1rem 0;
+}
+
+.ll-site-title {
+	font-family: var(--ll-font-display);
+	font-size: 1.75rem;
+	text-transform: uppercase;
+	color: var(--ll-green);
+	letter-spacing: 0.04em;
+}
+
+.custom-logo {
+	max-height: 56px;
+	width: auto;
+}
+
+.ll-nav-menu {
+	display: flex;
+	gap: 1.75rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ll-nav-menu a,
+.ll-main-nav .page_item a,
+.ll-main-nav li a {
+	color: var(--ll-text);
+	font-weight: 700;
+	font-size: 0.95rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.ll-nav-menu a:hover,
+.ll-main-nav a:hover {
+	color: var(--ll-lime);
+}
+
+.ll-nav-toggle {
+	display: none;
+	flex-direction: column;
+	gap: 5px;
+	background: none;
+	border: 2px solid var(--ll-green);
+	padding: 0.6rem;
+	cursor: pointer;
+}
+
+.ll-nav-toggle-bar {
+	display: block;
+	width: 26px;
+	height: 3px;
+	background: var(--ll-green);
+}
+
+/* --------------------------------------------------------------------------
+   Hero.
+   -------------------------------------------------------------------------- */
+
+.ll-hero {
+	min-height: 88vh;
+	display: flex;
+	align-items: center;
+	background:
+		radial-gradient(ellipse at 20% 10%, rgba(0, 230, 118, 0.22), transparent 55%),
+		radial-gradient(ellipse at 90% 90%, rgba(198, 255, 74, 0.12), transparent 50%),
+		var(--ll-bg);
+	background-size: cover;
+	background-position: center;
+}
+
+.ll-hero-inner {
+	width: min(var(--ll-container), calc(100% - 3rem));
+	margin-inline: auto;
+	padding: 6rem 0;
+}
+
+.ll-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.ll-hero-404 {
+	min-height: 70vh;
+	text-align: center;
+}
+
+.ll-hero-404 .ll-hero-inner {
+	margin-inline: auto;
+}
+
+.ll-page-hero {
+	padding: clamp(4rem, 8vw, 7rem) 0 clamp(2rem, 4vw, 3.5rem);
+	background:
+		radial-gradient(ellipse at 85% 0%, rgba(0, 230, 118, 0.14), transparent 55%),
+		var(--ll-surface);
+	border-bottom: 1px solid var(--ll-border);
+}
+
+.ll-page-hero .ll-display {
+	margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Cards & grids.
+   -------------------------------------------------------------------------- */
+
+.ll-grid {
+	display: grid;
+	gap: 2rem;
+}
+
+.ll-grid-3 {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.ll-card {
+	background: var(--ll-surface-alt);
+	border: 1px solid var(--ll-border);
+	display: flex;
+	flex-direction: column;
+	transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ll-card:hover {
+	transform: translateY(-4px);
+	border-color: var(--ll-green);
+}
+
+.ll-card-media {
+	display: block;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background: linear-gradient(135deg, rgba(0, 230, 118, 0.25), rgba(198, 255, 74, 0.08));
+}
+
+.ll-card-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ll-card-placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	font-size: 5rem;
+	color: var(--ll-green);
+}
+
+.ll-card-body {
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	align-items: flex-start;
+}
+
+.ll-card-title {
+	font-family: var(--ll-font-display);
+	text-transform: uppercase;
+	font-size: 1.6rem;
+	font-weight: 400;
+	margin: 0;
+}
+
+.ll-card-title a {
+	color: var(--ll-text);
+}
+
+.ll-card-title a:hover {
+	color: var(--ll-lime);
+}
+
+.ll-card-meta {
+	color: var(--ll-muted);
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Events.
+   -------------------------------------------------------------------------- */
+
+.ll-event-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.ll-event-row {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+	background: var(--ll-surface-alt);
+	border: 1px solid var(--ll-border);
+	border-left: 4px solid var(--ll-green);
+	padding: 1.5rem 2rem;
+}
+
+.ll-event-date {
+	font-family: var(--ll-font-display);
+	text-transform: uppercase;
+	font-size: 1.35rem;
+	color: var(--ll-lime);
+	min-width: 11rem;
+}
+
+.ll-event-info {
+	flex: 1;
+}
+
+.ll-event-title {
+	font-family: var(--ll-font-display);
+	text-transform: uppercase;
+	font-weight: 400;
+	font-size: 1.6rem;
+	margin: 0;
+}
+
+.ll-event-title a {
+	color: var(--ll-text);
+}
+
+.ll-event-title a:hover {
+	color: var(--ll-lime);
+}
+
+.ll-event-venue {
+	margin: 0.25rem 0 0;
+	color: var(--ll-muted);
+}
+
+.ll-event-facts {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1.5rem;
+}
+
+.ll-event-facts li {
+	padding: 0.4rem 0;
+	border-bottom: 1px solid var(--ll-border);
+}
+
+/* --------------------------------------------------------------------------
+   About / contact layouts.
+   -------------------------------------------------------------------------- */
+
+.ll-about {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 3rem;
+	align-items: center;
+}
+
+.ll-contact {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 3rem;
+	align-items: start;
+}
+
+.ll-notice {
+	border: 1px solid var(--ll-border);
+	border-left: 4px solid var(--ll-green);
+	background: var(--ll-surface-alt);
+	padding: 1rem 1.5rem;
+}
+
+.ll-notice-success {
+	border-left-color: var(--ll-lime);
+}
+
+.ll-notice-error {
+	border-left-color: #ff5370;
+}
+
+/* --------------------------------------------------------------------------
+   Forms.
+   -------------------------------------------------------------------------- */
+
+.ll-form .ll-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	margin-bottom: 1.25rem;
+}
+
+.ll-form label {
+	font-weight: 700;
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.ll-form input,
+.ll-form textarea,
+.ll-form select {
+	background: var(--ll-surface-alt);
+	border: 1px solid var(--ll-border);
+	color: var(--ll-text);
+	font: inherit;
+	padding: 0.8rem 1rem;
+	border-radius: 0;
+}
+
+.ll-form input:focus,
+.ll-form textarea:focus {
+	outline: 2px solid var(--ll-green);
+	outline-offset: 1px;
+}
+
+.ll-honeypot {
+	position: absolute;
+	left: -9999px;
+}
+
+/* --------------------------------------------------------------------------
+   Footer.
+   -------------------------------------------------------------------------- */
+
+.ll-site-footer {
+	border-top: 1px solid var(--ll-border);
+	background: var(--ll-surface);
+}
+
+.ll-footer-cta {
+	text-align: center;
+	padding: clamp(4rem, 8vw, 6rem) 1.5rem;
+	background:
+		radial-gradient(ellipse at 50% 120%, rgba(0, 230, 118, 0.25), transparent 60%);
+}
+
+.ll-footer-cta p {
+	color: var(--ll-muted);
+	font-size: 1.15rem;
+}
+
+.ll-footer-main {
+	width: min(var(--ll-container), calc(100% - 3rem));
+	margin-inline: auto;
+	padding: 2.5rem 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem 3rem;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.ll-footer-menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ll-footer-menu a {
+	color: var(--ll-muted);
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.ll-footer-menu a:hover {
+	color: var(--ll-lime);
+}
+
+.ll-footer-social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+}
+
+.ll-social-link {
+	font-weight: 700;
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	border-bottom: 2px solid var(--ll-green);
+	padding-bottom: 2px;
+}
+
+.ll-footer-copy {
+	width: 100%;
+	margin: 0;
+	color: var(--ll-muted);
+	font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   Entry content & misc.
+   -------------------------------------------------------------------------- */
+
+.ll-entry-content img,
+.ll-narrow img {
+	border: 1px solid var(--ll-border);
+}
+
+.ll-entry-content blockquote,
+.ll-narrow blockquote {
+	margin: 0 0 1.5rem;
+	padding: 1rem 1.5rem;
+	border-left: 4px solid var(--ll-lime);
+	background: var(--ll-surface-alt);
+	font-size: 1.2rem;
+}
+
+.ll-store-products .products {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 1.5rem;
+	list-style: none;
+	padding: 0;
+	margin: 0 0 2rem;
+}
+
+.ll-store-products .products .product {
+	background: var(--ll-surface-alt);
+	border: 1px solid var(--ll-border);
+	padding: 1rem;
+}
+
+.ll-store-products .products .button,
+.ll-store-products .products .added_to_cart {
+	display: inline-block;
+	background: var(--ll-green);
+	color: #04130a;
+	font-weight: 700;
+	padding: 0.6rem 1.2rem;
+	margin-top: 0.75rem;
+}
+
+.ll-store-products .products .button:hover {
+	background: var(--ll-lime);
+	color: #04130a;
+}
+
+.ll-store-products .products .price {
+	color: var(--ll-lime);
+	font-weight: 700;
+}
+
+.ll-comments {
+	margin-top: 3rem;
+}
+
+.ll-comment-list {
+	list-style: none;
+	padding: 0;
+}
+
+.ll-comment-list li {
+	background: var(--ll-surface-alt);
+	border: 1px solid var(--ll-border);
+	padding: 1.25rem;
+	margin-bottom: 1rem;
+}
+
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+	.ll-grid-3 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.ll-store-products .products {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 820px) {
+	.ll-nav-toggle {
+		display: flex;
+	}
+
+	.ll-main-nav {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		background: var(--ll-surface);
+		border-bottom: 1px solid var(--ll-border);
+		padding: 1.5rem;
+	}
+
+	.ll-main-nav.ll-nav-open {
+		display: block;
+	}
+
+	.ll-nav-menu,
+	.ll-main-nav ul {
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.ll-about,
+	.ll-contact {
+		grid-template-columns: 1fr;
+	}
+
+	.ll-event-row {
+		flex-wrap: wrap;
+		gap: 1rem;
+		padding: 1.25rem;
+	}
+
+	.ll-event-date {
+		min-width: 0;
+		width: 100%;
+	}
+}
+
+@media (max-width: 560px) {
+	.ll-grid-3,
+	.ll-store-products .products {
+		grid-template-columns: 1fr;
+	}
+
+	.ll-hero {
+		min-height: 70vh;
+	}
+
+	.ll-btn {
+		width: 100%;
+		text-align: center;
+	}
+
+	.ll-hero-actions {
+		flex-direction: column;
+	}
+}
